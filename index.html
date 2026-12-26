@@ -27,14 +27,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
-        
+
         body { 
             background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
             min-height: 100vh;
             display: flex; 
             justify-content: center; 
-            align-items: center;
-            padding: 24px 12px; 
+            align-items: center; 
+            padding: 24px 16px; 
             color: #334155;
         }
 
@@ -42,9 +42,9 @@
             background: rgba(255, 255, 255, 0.97); 
             backdrop-filter: blur(12px);
             width: 100%; 
-            max-width: 420px; 
+            max-width: 794px; 
             border-radius: 28px; 
-            padding: 32px 20px; 
+            padding: 40px 44px; 
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3); 
             text-align: center; 
             position: relative;
@@ -61,7 +61,7 @@
             height: 120px; 
             border-radius: 50%; 
             object-fit: cover; 
-            object-position: top center;
+            object-position: top center; /* 保留黃逸豪原版頭像定位 */
             border: 3.5px solid #d97706; 
             box-shadow: 0 6px 16px rgba(217, 119, 6, 0.25);
             background: #f1f5f9;
@@ -95,7 +95,7 @@
 
         .title { 
             font-size: 14px; 
-            font-weight: 700;
+            font-weight: 700; 
             color: #475569; 
             background: #f1f5f9;
             padding: 4px 10px;
@@ -105,31 +105,31 @@
         }
 
         .bio-quote {
-            font-size: 12.5px;
+            font-size: 13.5px;
             color: #475569;
             background: #f8fafc;
-            border-left: 3px solid #d97706;
-            padding: 10px 14px;
+            border-left: 3.5px solid #d97706;
+            padding: 12px 18px;
             border-radius: 0 12px 12px 0;
-            text-align: justify;
-            line-height: 1.6;
-            margin-bottom: 20px;
+            text-align: center;
+            line-height: 1.65;
+            margin-bottom: 22px;
             font-style: italic;
         }
 
         .quick-actions { 
             display: flex; 
             justify-content: center; 
-            gap: 12px; 
+            gap: 14px; 
             margin-bottom: 24px; 
         }
 
         .action-card {
             flex: 1;
             background: #f8fafc;
-            border: 1px solid #e2e8f0;
+            border: 1.5px solid #e2e8f0;
             border-radius: 16px;
-            padding: 12px 8px;
+            padding: 14px 10px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -139,6 +139,12 @@
             transition: all 0.2s ease;
             position: relative;
             cursor: pointer;
+        }
+
+        .action-card:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+            transform: translateY(-2px);
         }
 
         .action-card:active {
@@ -156,13 +162,13 @@
         .action-icon.line { color: #06c755; }
 
         .action-label {
-            font-size: 12px;
+            font-size: 13px;
             font-weight: 700;
             margin-bottom: 2px;
         }
 
         .action-val {
-            font-size: 10px;
+            font-size: 11.5px;
             color: #64748b;
             word-break: break-all;
             max-width: 100%;
@@ -172,19 +178,19 @@
         }
 
         .copy-badge {
-            font-size: 9px;
+            font-size: 10px;
             background: #e2e8f0;
             color: #475569;
-            padding: 2px 6px;
+            padding: 2px 8px;
             border-radius: 8px;
-            margin-top: 4px;
+            margin-top: 5px;
             font-weight: 600;
         }
 
         .social-links { 
             display: flex; 
             flex-direction: column; 
-            gap: 12px; 
+            gap: 14px; 
             text-align: left;
         }
 
@@ -198,15 +204,32 @@
             border-radius: 16px; 
             text-decoration: none; 
             color: #1e293b; 
-            font-size: 15px;
+            font-size: 15px; 
             font-weight: 700; 
             box-shadow: 0 2px 8px rgba(0,0,0,0.03);
             cursor: pointer;
             transition: all 0.2s ease;
         }
 
+        .link-btn:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+            transform: translateY(-2px);
+        }
+
         .link-btn:active {
+            transform: scale(0.98);
             background: #f8fafc;
+        }
+
+        .link-btn-highlight {
+            background: #fffbe8;
+            border-color: #fde047;
+        }
+
+        .link-btn-highlight:hover {
+            background: #fef9c3;
+            border-color: #eab308;
         }
 
         .link-btn-left {
@@ -228,7 +251,62 @@
             transition: transform 0.3s ease;
         }
 
-        .accordion-content {
+        /* ====== 經典微疊加摺疊卡 ====== */
+        .a4-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .a4-section-title {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 16px;
+            color: #1e293b;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .a4-section-title:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+        }
+
+        .a4-section-title:active {
+            background: #f8fafc;
+        }
+
+        .a4-collapsible-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .a4-collapsible-left i {
+            font-size: 18px;
+            color: #0f766e;
+            width: 22px;
+            text-align: center;
+        }
+
+        .a4-chevron {
+            font-size: 14px;
+            color: #94a3b8;
+            transition: transform 0.3s ease;
+        }
+
+        .a4-collapsible-body {
+            position: relative;
+            z-index: 1;
             max-height: 0;
             overflow: hidden;
             transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
@@ -240,12 +318,174 @@
             padding: 0 16px;
         }
 
-        .accordion-content.open {
-            max-height: 2000px;
+        .a4-collapsible-body.open {
+            max-height: 2400px;
             transition: max-height 0.5s ease-in-out;
             padding: 20px 16px;
         }
 
+        /* ====== 魚骨圖樣式 ====== */
+        .fishbone-wrapper {
+            position: relative;
+            padding: 8px 4px;
+        }
+
+        .fishbone-chart {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            column-gap: 10px;
+            row-gap: 10px;
+            padding-right: 54px;
+            padding-left: 6px;
+        }
+
+        .node-2017 { grid-column: 1 / 3; order: 1; }
+        .node-2021 { grid-column: 3 / 5; order: 2; }
+        .node-2024 { grid-column: 5 / 7; order: 3; }
+
+        .fishbone-spine {
+            grid-column: 1 / 7;
+            order: 4;
+            position: relative;
+            height: 4px;
+            background: linear-gradient(90deg, #94a3b8 0%, #0f766e 60%, #d97706 100%);
+            border-radius: 4px;
+            margin: 2px 0 2px 6px;
+            display: flex;
+            align-items: center;
+        }
+
+        .node-2019 { grid-column: 2 / 4; order: 5; }
+        .node-2022 { grid-column: 4 / 6; order: 6; }
+
+        .fishbone-tail {
+            position: absolute;
+            left: -12px;
+            width: 14px;
+            height: 24px;
+            border-left: 3.5px solid #94a3b8;
+            border-top: 3.5px solid #94a3b8;
+            border-bottom: 3.5px solid #94a3b8;
+            border-radius: 6px 0 0 6px;
+            transform: skewX(-12deg);
+        }
+
+        .fishbone-head {
+            position: absolute;
+            right: -54px;
+            background: #0f766e;
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 5px 10px 5px 12px;
+            border-radius: 4px 16px 16px 4px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 3px 8px rgba(15, 118, 110, 0.25);
+            white-space: nowrap;
+        }
+
+        .fishbone-head::before {
+            content: "";
+            position: absolute;
+            left: -8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-top: 9px solid transparent;
+            border-bottom: 9px solid transparent;
+            border-right: 9px solid #0f766e;
+        }
+
+        .fishbone-node {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fishbone-card {
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 12px;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+            position: relative;
+            z-index: 2;
+            flex: 1;
+        }
+
+        .fishbone-year {
+            font-size: 13px;
+            font-weight: 900;
+            color: #0f766e;
+            letter-spacing: 0.5px;
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .fishbone-year::before {
+            content: "";
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #d97706;
+        }
+
+        .fishbone-title {
+            font-size: 13px;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.35;
+        }
+
+        .fishbone-desc {
+            font-size: 11.5px;
+            color: #475569;
+            margin-top: 3px;
+            line-height: 1.45;
+        }
+
+        .top-node .fishbone-rib-top { height: 22px; position: relative; }
+        .top-node .fishbone-rib-top::before {
+            content: "";
+            position: absolute;
+            left: 26px; top: 0; width: 2px; height: 26px;
+            background: #0f766e;
+            transform: rotate(-28deg);
+            transform-origin: top left;
+        }
+        .top-node .fishbone-rib-top::after {
+            content: "";
+            position: absolute;
+            left: 35px; bottom: -7px; width: 9px; height: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2.5px solid #0f766e;
+            z-index: 3;
+        }
+
+        .bottom-node .fishbone-rib-bottom { height: 22px; position: relative; }
+        .bottom-node .fishbone-rib-bottom::before {
+            content: "";
+            position: absolute;
+            left: 38px; top: -7px; width: 9px; height: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2.5px solid #d97706;
+            z-index: 3;
+        }
+        .bottom-node .fishbone-rib-bottom::after {
+            content: "";
+            position: absolute;
+            left: 41px; top: 0; width: 2px; height: 26px;
+            background: #d97706;
+            transform: rotate(28deg);
+            transform-origin: top left;
+        }
+
+        /* ====== 服務項目內部樣式（含三家公司 LOGO） ====== */
         .service-header {
             font-size: 14px;
             font-weight: 800;
@@ -258,7 +498,7 @@
         }
 
         .company-block {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
             padding-bottom: 16px;
             border-bottom: 1px dashed #cbd5e1;
         }
@@ -270,47 +510,64 @@
         }
 
         .company-title {
-            font-size: 14px;
+            font-size: 14.5px;
             font-weight: 800;
             color: #0f766e;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 10px;
+        }
+
+        .company-logo-inline {
+            height: 28px;
+            width: auto;
+            max-width: 60px;
+            object-fit: contain;
+            background: #ffffff;
+            padding: 2px 4px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
         }
 
         .company-desc {
-            font-size: 12.5px;
+            font-size: 13px;
             color: #475569;
-            line-height: 1.6;
+            line-height: 1.65;
             margin-bottom: 8px;
             text-align: justify;
         }
 
         .service-items {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             color: #1e293b;
             background: #ffffff;
             padding: 8px 12px;
-            border-radius: 8px;
+            border-radius: 10px;
             border-left: 3px solid #d97706;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
-        /* 導覽按鈕區塊 */
-        .nav-grid {
-            display: flex;
-            gap: 8px;
+        /* ====== 全台據點 4 格並排 + 高雄總公司來訪輔助 ====== */
+        .locations-block {
             margin-top: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
         }
 
         .nav-card {
-            flex: 1;
             background: #ffffff;
             border: 1.5px solid #e2e8f0;
             border-radius: 14px;
-            padding: 10px 4px;
+            padding: 12px 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -320,6 +577,13 @@
             box-shadow: 0 2px 6px rgba(0,0,0,0.02);
             transition: all 0.2s ease;
             cursor: pointer;
+            position: relative;
+        }
+
+        .nav-card:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+            transform: translateY(-2px);
         }
 
         .nav-card:active {
@@ -327,21 +591,165 @@
             background: #f8fafc;
         }
 
+        .nav-card.pending {
+            background: #f8fafc;
+            border-style: dashed;
+            border-color: #cbd5e1;
+        }
+
+        .nav-card.pending .nav-icon {
+            color: #94a3b8;
+        }
+
+        .nav-card.pending .nav-label {
+            color: #64748b;
+        }
+
         .nav-icon {
-            font-size: 16px;
+            font-size: 18px;
             color: #0f766e;
             margin-bottom: 6px;
         }
 
         .nav-label {
-            font-size: 10.5px;
+            font-size: 11.5px;
             font-weight: 700;
-            line-height: 1.3;
+            line-height: 1.35;
             text-align: center;
             color: #334155;
         }
 
-        /* 圖片彈窗 Modal（支援多張圖片上下排列與捲動） */
+        /* 下排：高雄總公司來訪輔助（扁平膠囊按鈕） */
+        .hq-assist-box {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 10px 12px 12px;
+        }
+
+        .hq-assist-title {
+            font-size: 11px;
+            font-weight: 800;
+            color: #64748b;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .hq-assist-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .hq-pill-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 999px;
+            padding: 9px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #334155;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .hq-pill-btn i {
+            color: #0f766e;
+            font-size: 14px;
+        }
+
+        .hq-pill-btn:hover {
+            border-color: #0f766e;
+            background: #f0fdfa;
+            color: #0f766e;
+        }
+
+        .hq-pill-btn:active {
+            transform: scale(0.97);
+        }
+
+        /* ====== 底部：集團品牌 LOGO 列 + 網址複製框 ====== */
+        .brand-footer-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px dashed #cbd5e1;
+        }
+
+        .brand-logos-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 28px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+        .brand-logo-img {
+            height: 36px;
+            width: auto;
+            object-fit: contain;
+            opacity: 0.78;
+            filter: grayscale(25%);
+            transition: all 0.25s ease;
+        }
+
+        .brand-logo-img:hover {
+            opacity: 1;
+            filter: grayscale(0%);
+            transform: scale(1.06);
+        }
+
+        .url-copy-box {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 12px;
+            padding: 8px 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .url-text {
+            font-size: 11px;
+            color: #475569;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-align: left;
+            flex: 1;
+            font-family: monospace;
+        }
+
+        .url-copy-btn {
+            background: #0f766e;
+            color: #ffffff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .url-copy-btn:active {
+            background: #0d655e;
+        }
+
+        /* 圖片彈窗 Modal */
         .modal {
             display: none;
             position: fixed;
@@ -393,64 +801,6 @@
             z-index: 2001;
         }
 
-        .qrcode-section { 
-            margin-top: 24px; 
-            padding-top: 20px; 
-            border-top: 1px dashed #cbd5e1; 
-        }
-
-        .qrcode-section img { 
-            width: 140px; 
-            height: 140px; 
-            border-radius: 14px;
-            padding: 8px;
-            background: #fff;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-
-        .url-copy-box {
-            margin-top: 14px;
-            background: #f1f5f9;
-            border: 1px solid #cbd5e1;
-            border-radius: 12px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-        }
-
-        .url-text {
-            font-size: 11px;
-            color: #475569;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            text-align: left;
-            flex: 1;
-            font-family: monospace;
-        }
-
-        .url-copy-btn {
-            background: #0f766e;
-            color: #ffffff;
-            border: none;
-            padding: 6px 12px;
-            border-radius: 8px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-            white-space: nowrap;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
-        .url-copy-btn:active {
-            background: #0d655e;
-        }
-
         .toast {
             position: fixed;
             bottom: 30px;
@@ -470,11 +820,117 @@
         .toast.show {
             transform: translateX(-50%) translateY(0);
         }
+
+        /* ====== 手機版自動微調（寬度 <= 680px） ====== */
+        @media (max-width: 680px) {
+            .card-container {
+                padding: 28px 14px;
+                border-radius: 24px;
+            }
+            /* 手機版維持 4 個地圖連結並排，微調字級與內距防止換行擁擠 */
+            .nav-grid {
+                gap: 6px;
+            }
+            .nav-card {
+                padding: 10px 3px;
+                border-radius: 12px;
+            }
+            .nav-icon {
+                font-size: 15px;
+                margin-bottom: 4px;
+            }
+            .nav-label {
+                font-size: 10px;
+                line-height: 1.25;
+            }
+            .hq-pill-btn {
+                font-size: 11px;
+                padding: 8px 6px;
+                gap: 5px;
+            }
+            .brand-logos-row {
+                gap: 18px;
+            }
+            .brand-logo-img {
+                height: 28px;
+            }
+
+            /* 手機版魚骨圖自動轉為直向時間順序 */
+            .fishbone-chart {
+                display: flex;
+                flex-direction: column;
+                padding-left: 24px;
+                padding-right: 0;
+                gap: 12px;
+            }
+            .fishbone-chart::before {
+                content: "";
+                position: absolute;
+                left: 7px;
+                top: 6px;
+                bottom: 18px;
+                width: 3px;
+                background: linear-gradient(180deg, #94a3b8 0%, #0f766e 60%, #d97706 100%);
+                border-radius: 3px;
+            }
+            .fishbone-node {
+                order: initial;
+                grid-column: auto;
+            }
+            .fishbone-rib-top,
+            .fishbone-rib-bottom {
+                display: none;
+            }
+            .fishbone-node::before {
+                content: "";
+                position: absolute;
+                left: -17px;
+                top: 22px;
+                width: 17px;
+                height: 2px;
+                background: #0f766e;
+                transform: rotate(-22deg);
+                transform-origin: left center;
+            }
+            .fishbone-node::after {
+                content: "";
+                position: absolute;
+                left: -21px;
+                top: 18px;
+                width: 9px;
+                height: 9px;
+                border-radius: 50%;
+                background: #ffffff;
+                border: 2.5px solid #d97706;
+            }
+            .fishbone-spine {
+                order: 99;
+                height: auto;
+                background: none;
+                margin: 2px 0 0 0;
+                justify-content: flex-start;
+            }
+            .fishbone-tail {
+                display: none;
+            }
+            .fishbone-head {
+                position: relative;
+                right: auto;
+                left: -24px;
+                border-radius: 16px;
+                padding: 5px 14px;
+                font-size: 12px;
+            }
+            .fishbone-head::before {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
 
 <div class="card-container">
+    <!-- 第一區：個人品牌與快速聯絡 -->
     <div class="avatar-wrapper">
         <img src="avatar.jpg" alt="黃逸豪 台南區專案經理" class="avatar" onerror="this.src='https://via.placeholder.com/150'">
     </div>
@@ -490,7 +946,6 @@
         「擁有70年第三代木模製造業背景，兼具優異外文能力，結合工廠法規政策顧問業雙軌並行。」
     </div>
 
-    <!-- 快捷動作按鈕 -->
     <div class="quick-actions">
         <a href="tel:0905331357" class="action-card" onclick="copyText('0905331357', '電話號碼已複製')">
             <i class="fa-solid fa-phone action-icon phone"></i>
@@ -506,7 +961,6 @@
             <span class="copy-badge"><i class="fa-regular fa-copy"></i> 複製/寄信</span>
         </a>
 
-        <!-- 點擊複製 LINE ID -->
         <div class="action-card" onclick="copyText('thomas19910506', 'LINE ID (thomas19910506) 已複製！')">
             <i class="fa-brands fa-line action-icon line"></i>
             <span class="action-label">Line</span>
@@ -515,60 +969,130 @@
         </div>
     </div>
 
-    <!-- 連結項目清單 -->
+    <!-- 第二區：集團核心內容（可摺疊） -->
     <div class="social-links">
-        <div>
-            <div class="link-btn" onclick="toggleAccordion()">
-                <div class="link-btn-left">
+        <!-- 歷史沿革 -->
+        <div class="a4-section">
+            <div class="a4-section-title" onclick="toggleA4Section('history-body', 'history-arrow')">
+                <div class="a4-collapsible-left">
+                    <i class="fa-solid fa-building"></i>
+                    <span>歷史沿革</span>
+                </div>
+                <i class="fa-solid fa-chevron-down a4-chevron" id="history-arrow"></i>
+            </div>
+            <div class="a4-collapsible-body" id="history-body">
+                <div class="fishbone-wrapper">
+                    <div class="fishbone-chart">
+                        <div class="fishbone-node top-node node-2017">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2017年</div>
+                                <div class="fishbone-title">地政士事務所</div>
+                                <div class="fishbone-desc">第八屆服務公關委員會委員、法院遺產管理人。</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-node bottom-node node-2019">
+                            <div class="fishbone-rib-bottom"></div>
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2019年</div>
+                                <div class="fishbone-title">特定工廠登記</div>
+                                <div class="fishbone-desc">榮獲經發局全市前五名、經發局特登工廠明日之星獎。</div>
+                            </div>
+                        </div>
+
+                        <div class="fishbone-node top-node node-2021">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2021年</div>
+                                <div class="fishbone-title">睿立資產管理</div>
+                                <div class="fishbone-desc">特登工廠客戶榮獲經濟部優良工廠獎。</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-node bottom-node node-2022">
+                            <div class="fishbone-rib-bottom"></div>
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2022年</div>
+                                <div class="fishbone-title">元業綠能驗證</div>
+                                <div class="fishbone-desc">工業局16+4顧問、小人提、TTQS辦訓單位、中華軟協碳盤查顧問、中國生產力碳盤查顧問、工業局一日盤查講師、荒野保護協會講師。</div>
+                            </div>
+                        </div>
+
+                        <div class="fishbone-node top-node node-2024">
+                            <div class="fishbone-card">
+                                <div class="fishbone-year">2024年</div>
+                                <div class="fishbone-title">天梁不動產</div>
+                            </div>
+                            <div class="fishbone-rib-top"></div>
+                        </div>
+
+                        <div class="fishbone-spine">
+                            <div class="fishbone-tail"></div>
+                            <div class="fishbone-head">睿立集團</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 服務項目（內嵌三家公司 LOGO） -->
+        <div class="a4-section">
+            <div class="a4-section-title" onclick="toggleA4Section('service-body', 'service-arrow')">
+                <div class="a4-collapsible-left">
                     <i class="fa-solid fa-briefcase"></i>
                     <span>服務項目</span>
                 </div>
-                <i class="fa-solid fa-chevron-down arrow-icon" id="accordion-arrow"></i>
+                <i class="fa-solid fa-chevron-down a4-chevron" id="service-arrow"></i>
             </div>
             
-            <div class="accordion-content" id="accordion-content">
+            <div class="a4-collapsible-body" id="service-body">
                 <div class="service-header">
                     睿立｜工廠法規政策顧問，協助企業轉型與體面退場
                 </div>
 
                 <div class="company-block">
                     <div class="company-title">
-                        <i class="fa-solid fa-building-user"></i> 睿立資產管理顧問有限公司
+                        <img src="logo-ruili.png" alt="睿立資產管理顧問" class="company-logo-inline">
+                        <span>睿立資產管理顧問有限公司</span>
                     </div>
                     <div class="company-desc">
                         在法規趨嚴與產業轉型的交會點，睿立為企業提供最具實戰力的「決策支持」。我們擅長在高壓環境下剖析高複雜度案件，當企業面臨行政瓶頸或法規卡關時，能第一時間精準介入、執行緊急救援，協助企業化解危機、突破重圍。
                     </div>
                     <div class="service-items">
-                        <strong>服務項目：</strong>地政士相關服務、特定工廠登記/變更、一般工廠登記/變更、用地計劃變更、資產管理、稅務規劃、勞資調解
+                        <strong>服務項目：</strong>地政士相關服務、特定工廠登記/變更、一般工廠登記/變更、用地計劃變更、興辦事業計劃、毗鄰變更、補照、容許、指定建築線
                     </div>
                 </div>
 
                 <div class="company-block">
                     <div class="company-title">
-                        <i class="fa-solid fa-leaf"></i> 元業綠能驗證有限公司
+                        <img src="logo-yuanyeh.png" alt="元業綠能驗證" class="company-logo-inline">
+                        <span>元業綠能驗證有限公司</span>
                     </div>
                     <div class="company-desc">
                         面對全球淨零減碳的國際通牒，許多企業陷入「想轉型卻不知從何著手」的困境。元業綠能不僅是企業的綠色顧問，更是具備國際標準主導稽核實力的技術夥伴。我們致力於為企業提供「ESG 無痛轉型」的整合解方，協助企業精準對接政府補助資源，將碳排與政策壓力，轉化為產業升級的最佳動力。
                     </div>
                     <div class="service-items">
-                        <strong>服務項目：</strong>ESCO能源技術服務、ISO50001能源管理系統、碳盤查、碳足跡、永續報告書、工廠補助、消防設備、太陽能自建規劃
+                        <strong>服務項目：</strong>工廠補助、ESCO能源技術服務、ISO50001能源管理系統、ISO14064-1、ISO14064-2、ISO14067、ISO14001、消防設備工程、太陽能自建規劃
                     </div>
                 </div>
 
                 <div class="company-block">
                     <div class="company-title">
-                        <i class="fa-solid fa-landmark"></i> 天梁不動產股份有限公司
+                        <img src="logo-tianliang.png" alt="天梁不動產" class="company-logo-inline">
+                        <span>天梁不動產股份有限公司</span>
                     </div>
                     <div class="company-desc">
                         專注於一般市場不敢碰、法規高度限制的土地與工廠領域，天梁為客戶提供超脫傳統買賣的「戰略顧問服務」。我們深知土地凝聚著數十年的汗水與心血；面對繁複法規與僵局，天梁在關鍵時刻精準介入，協助企業防禦風險、降至最小傷害，守護資產應有的尊嚴與價值。
                     </div>
                     <div class="service-items">
-                        <strong>服務項目：</strong>特殊不動產買賣、資產管理、稅務規劃、體面退場
+                        <strong>服務項目：</strong> 勞資調解、擴廠規劃、體面退場、稅務規劃、特殊不動產買賣。
                     </div>
                 </div>
             </div>
         </div>
 
+        <!-- 第三區：認證、官網與工具連結 -->
         <a href="https://www.yuanyeh.com.tw/aboutus/%E8%AD%89%E7%85%A7-%E8%AD%89%E6%9B%B8" target="_blank" class="link-btn">
             <div class="link-btn-left">
                 <i class="fa-solid fa-certificate"></i>
@@ -585,7 +1109,15 @@
             <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
         </a>
 
-        <a href="https://www.yuanyeh.com.tw/factory" target="_blank" class="link-btn" style="background: #fffbe8; border-color: #fef08a;">
+        <a href="https://serv.gcis.nat.gov.tw/Fidbweb/index.jsp" target="_blank" class="link-btn">
+            <div class="link-btn-left">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>工廠登記證查詢</span>
+            </div>
+            <i class="fa-solid fa-arrow-up-right-from-square arrow-icon"></i>
+        </a>
+
+        <a href="https://www.yuanyeh.com.tw/factory" target="_blank" class="link-btn link-btn-highlight">
             <div class="link-btn-left">
                 <i class="fa-solid fa-stethoscope" style="color: #d97706;"></i>
                 <span style="color: #b45309; font-weight: 800;">免費線上工廠健檢</span>
@@ -593,33 +1125,57 @@
             <i class="fa-solid fa-arrow-up-right-from-square arrow-icon" style="color: #d97706;"></i>
         </a>
 
-        <!-- 四個並排按鈕區塊 -->
-        <div class="nav-grid">           
-            <a href="https://www.google.com/maps/search/?api=1&query=高雄市苓雅區新光路38號" target="_blank" class="nav-card">
-                <i class="fa-solid fa-location-dot nav-icon"></i>
-                <span class="nav-label">高雄<br>總公司地圖</span>
-            </a>
-            <a href="https://www.google.com/maps/search/?api=1&query=臺南市安南區工明路213號" target="_blank" class="nav-card">
-                <i class="fa-solid fa-location-dot nav-icon"></i>
-                <span class="nav-label">台南<br>服務據點地圖</span>
-            </a>
-            <a href="https://www.google.com/maps/dir/?api=1&destination=22.609413,120.302845" target="_blank" class="nav-card">
-                <i class="fa-solid fa-square-parking nav-icon"></i>
-                <span class="nav-label">高雄總公司<br>停車資訊</span>
-            </a>
-            <div class="nav-card" onclick="openModal('elevator.jpg', 'floor30.jpg')">
-                <i class="fa-solid fa-elevator nav-icon"></i>
-                <span class="nav-label">高雄總公司<br>辦公室導覽</span>
+        <!-- 第四區：全台據點與交通導覽 -->
+        <div class="locations-block">
+            <!-- 上排：四個據點地圖連結（手機版與電腦版皆 4 格並排） -->
+            <div class="nav-grid">
+                <a href="https://www.google.com/maps/search/?api=1&query=高雄市苓雅區新光路38號" target="_blank" class="nav-card">
+                    <i class="fa-solid fa-location-dot nav-icon"></i>
+                    <span class="nav-label">高雄<br>總公司</span>
+                </a>
+                <div class="nav-card pending" onclick="showToast('仁武直營店籌備中，簽約後立即更新地址！')">
+                    <i class="fa-solid fa-location-dot nav-icon"></i>
+                    <span class="nav-label">仁武<br>直營店<br><small style="font-size:9px;color:#94a3b8;">(籌備中)</small></span>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=臺南市安南區工明路213號" target="_blank" class="nav-card">
+                    <i class="fa-solid fa-location-dot nav-icon"></i>
+                    <span class="nav-label">台南<br>服務據點</span>
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=屏東縣恆春鎮恆公路45-1號" target="_blank" class="nav-card">
+                    <i class="fa-solid fa-location-dot nav-icon"></i>
+                    <span class="nav-label">恆春<br>服務據點</span>
+                </a>
+            </div>
+
+            <!-- 下排：高雄總公司來訪輔助（2 格並排扁平膠囊按鈕） -->
+            <div class="hq-assist-box">
+                <div class="hq-assist-title">
+                    <i class="fa-solid fa-building-flag"></i> 高雄總公司來訪導覽
+                </div>
+                <div class="hq-assist-grid">
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=22.609413,120.302845" target="_blank" class="hq-pill-btn">
+                        <i class="fa-solid fa-square-parking"></i>
+                        <span>停車場資訊</span>
+                    </a>
+                    <div class="hq-pill-btn" onclick="openModal('elevator.jpg', 'floor30.jpg')">
+                        <i class="fa-solid fa-elevator"></i>
+                        <span>辦公室導覽圖</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="qrcode-section">
-        <p style="font-size: 13px; color: #64748b; margin-bottom: 10px; font-weight: 600;">掃描 QR Code 儲存與分享名片</p>
-        <img id="qrcode-img" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.yuanyeh.com.tw" alt="QR Code">
-        
+    <!-- 第五區：三家公司 LOGO 集團列 + 網址複製（已移除 QR Code） -->
+    <div class="brand-footer-section">
+        <div class="brand-logos-row">
+            <img src="logo-ruili.png" alt="睿立資產管理顧問" class="brand-logo-img">
+            <img src="logo-yuanyeh.png" alt="元業綠能驗證" class="brand-logo-img">
+            <img src="logo-tianliang.png" alt="天梁不動產" class="brand-logo-img">
+        </div>
+
         <div class="url-copy-box">
-            <span class="url-text" id="card-url-text">https://card.ruili.com/cbo</span>
+            <span class="url-text" id="card-url-text">https://shift101260.github.io/Huang-Yi-Hao/</span>
             <button class="url-copy-btn" onclick="copyCardUrl()">
                 <i class="fa-regular fa-copy"></i> 複製網址
             </button>
@@ -627,7 +1183,7 @@
     </div>
 </div>
 
-<!-- 圖片彈窗 Modal（上方電梯導覽圖、下方30樓導覽圖） -->
+<!-- 圖片彈窗 Modal -->
 <div id="imageModal" class="modal" onclick="closeModal()">
     <span class="modal-close">&times;</span>
     <div class="modal-images-wrapper" onclick="event.stopPropagation()">
@@ -639,12 +1195,13 @@
 <div class="toast" id="toast">已複製到剪貼簿</div>
 
 <script>
-    function toggleAccordion() {
-        const content = document.getElementById('accordion-content');
-        const arrow = document.getElementById('accordion-arrow');
-        content.classList.toggle('open');
+    function toggleA4Section(bodyId, arrowId) {
+        const body = document.getElementById(bodyId);
+        const arrow = document.getElementById(arrowId);
         
-        if (content.classList.contains('open')) {
+        body.classList.toggle('open');
+        
+        if (body.classList.contains('open')) {
             arrow.style.transform = 'rotate(180deg)';
         } else {
             arrow.style.transform = 'rotate(0deg)';
@@ -676,7 +1233,7 @@
         toast.classList.add('show');
         setTimeout(() => {
             toast.classList.remove('show');
-        }, 2000);
+        }, 2200);
     }
 
     function openModal(imgSrc1, imgSrc2) {
@@ -703,7 +1260,6 @@
     window.onload = function() {
         var currentUrl = window.location.href;
         if(currentUrl.startsWith('http')) {
-            document.getElementById('qrcode-img').src = "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + encodeURIComponent(currentUrl);
             document.getElementById('card-url-text').innerText = currentUrl;
         }
     }
